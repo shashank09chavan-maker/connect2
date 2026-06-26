@@ -1,17 +1,21 @@
 from fastapi import FastAPI
 
+from app.core.config import settings
+
 app = FastAPI(
-    title="Connect API",
+    title=settings.APP_NAME,
+    version=settings.APP_VERSION,
     description="Hyperlocal Activity Discovery Platform",
-    version="1.0.0"
 )
 
 
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to Connect ",
-        "status": "Backend is running successfully!"
+        "app": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "status": "running",
+        "message": "Welcome to Connect 🚀"
     }
 
 
