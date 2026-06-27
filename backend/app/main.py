@@ -1,8 +1,11 @@
+from app.api.users import router as user_router
 from fastapi import FastAPI
 from sqlalchemy import text
 
 from app.core.config import settings
 from app.db.database import engine
+from app.db.database import Base
+from app.models import user
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -10,13 +13,14 @@ app = FastAPI(
     description="Hyperlocal Activity Discovery Platform",
 )
 
+app.include_router(user_router)
 
 @app.get("/")
 def root():
     return {
         "app": settings.APP_NAME,
         "version": settings.APP_VERSION,
-        "message": "Welcome to Connect 🚀"
+        "message": "Welcome to Connect "
     }
 
 
