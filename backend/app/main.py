@@ -4,6 +4,7 @@ from sqlalchemy import text
 from app.api.users import router as user_router
 from app.core.config import settings
 from app.db.database import engine
+from app.api.activity import router as activity_router
 
 # Import models so SQLAlchemy registers them
 import app.models.user
@@ -22,6 +23,10 @@ app.include_router(
     tags=["Users"],
 )
 
+app.include_router(
+    activity_router,
+    prefix="/api/v1",
+)
 
 @app.get("/", tags=["Root"])
 def root():
