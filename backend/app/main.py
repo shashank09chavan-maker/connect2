@@ -1,11 +1,13 @@
-from app.api.users import router as user_router
 from fastapi import FastAPI
 from sqlalchemy import text
 
+from app.api.users import router as user_router
 from app.core.config import settings
 from app.db.database import engine
-from app.db.database import Base
-from app.models import user
+
+# Import models so SQLAlchemy registers them
+import app.models.user
+import app.models.activity
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -13,18 +15,24 @@ app = FastAPI(
     description="Hyperlocal Activity Discovery Platform",
 )
 
-app.include_router(user_router)
+# API v1 Routes
+app.include_router(
+    user_router,
+    prefix="/api/v1",
+    tags=["Users"],
+)
 
-@app.get("/")
+
+@app.get("/", tags=["Root"])
 def root():
     return {
         "app": settings.APP_NAME,
         "version": settings.APP_VERSION,
-        "message": "Welcome to Connect "
+        "message": "Welcome to Connect 🚀",
     }
 
 
-@app.get("/health")
+@app.get("/health", tags=["Health"])
 def health():
     try:
         with engine.connect() as connection:
@@ -32,11 +40,11 @@ def health():
 
         return {
             "status": "healthy",
-            "database": "connected"
+            "database": "connected",
         }
 
     except Exception as e:
         return {
             "status": "error",
-            "database": str(e)
+            "database": str(e),
         }

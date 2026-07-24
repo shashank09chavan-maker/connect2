@@ -1,3 +1,4 @@
+import uuid
 from pydantic import BaseModel, EmailStr, ConfigDict
 from typing import Optional
 
@@ -16,9 +17,22 @@ class UserCreate(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
 
+class UserUpdate(BaseModel):
+    name: str | None = None
+    phone: str | None = None
+    bio: str | None = None
+    profile_picture: str | None = None
+
+    city: str | None = None
+    state: str | None = None
+    pincode: str | None = None
+
+    latitude: float | None = None
+    longitude: float | None = None
+
 
 class UserResponse(BaseModel):
-    id: int
+    id: uuid.UUID
     firebase_uid: Optional[str] = None
 
     name: str
@@ -36,5 +50,7 @@ class UserResponse(BaseModel):
     longitude: Optional[float] = None
 
     is_verified: bool
+    is_active: bool
+    is_admin: bool
 
     model_config = ConfigDict(from_attributes=True)
