@@ -34,7 +34,7 @@ class ActivityParticipant(Base, TimestampMixin):
 
     status: Mapped[JoinRequestStatus] = mapped_column(
         Enum(JoinRequestStatus),
-        default=JoinRequestStatus.ACCEPTED,
+        default=JoinRequestStatus.PENDING,
         nullable=False,
     )
 
@@ -45,4 +45,5 @@ class ActivityParticipant(Base, TimestampMixin):
 
     user = relationship(
         "User",
+        back_populates="joined_activities",
     )

@@ -10,6 +10,36 @@ from app.schemas.user import UserUpdate
 class UserRepository:
 
     @staticmethod
+    def get_by_firebase_uid(db: Session, firebase_uid: str) -> User | None:
+        return (
+        db.query(User)
+        .filter(User.firebase_uid == firebase_uid)
+        .first()
+    )
+
+
+    @staticmethod
+    def create_from_firebase(
+    db: Session,
+    firebase_uid: str,
+    email: str,
+    name: str,
+    ) -> User:
+
+     db_user = User(
+        firebase_uid=firebase_uid,
+        email=email,
+        name=name,
+        is_verified=True,
+     )
+
+     db.add(db_user)
+     db.commit()
+     db.refresh(db_user)
+
+     return db_user
+    
+    @staticmethod
     def create(db: Session, user: UserCreate) -> User:
         db_user = User(**user.model_dump())
 

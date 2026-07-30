@@ -96,6 +96,7 @@ class User(Base, TimestampMixin):
         cascade="all, delete-orphan",
     )
     joined_activities: Mapped[list["ActivityParticipant"]] = relationship(
-    "ActivityParticipant",
-    cascade="all, delete-orphan",
+        "ActivityParticipant",
+        back_populates="user",
+        cascade="all, delete-orphan",
     )

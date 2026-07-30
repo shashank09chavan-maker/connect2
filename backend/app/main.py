@@ -5,16 +5,23 @@ from app.api.users import router as user_router
 from app.core.config import settings
 from app.db.database import engine
 from app.api.activity import router as activity_router
+from app.auth.firebase import initialize_firebase
+from app.api.activity_participant import (
+    router as activity_participant_router,
+)
+from app.api.auth import router as auth_router
 
 # Import models so SQLAlchemy registers them
 import app.models.user
 import app.models.activity
 
+initialize_firebase()
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="Hyperlocal Activity Discovery Platform",
 )
+app.include_router(activity_participant_router)
 
 # API v1 Routes
 app.include_router(
@@ -25,6 +32,10 @@ app.include_router(
 
 app.include_router(
     activity_router,
+    prefix="/api/v1",
+)
+app.include_router(
+    auth_router,
     prefix="/api/v1",
 )
 

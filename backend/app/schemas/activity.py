@@ -42,7 +42,7 @@ class ActivityBase(BaseModel):
 
 
 class ActivityCreate(ActivityBase):
-    creator_id: uuid.UUID
+    pass
 
 
 class ActivityUpdate(BaseModel):

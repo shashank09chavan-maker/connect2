@@ -40,12 +40,6 @@ class ActivityStatus(str, Enum):
     CANCELLED = "cancelled"
 
 
-class JoinRequestStatus(str, Enum):
-    PENDING = "pending"
-    ACCEPTED = "accepted"
-    REJECTED = "rejected"
-
-
 class NotificationType(str, Enum):
     JOIN_REQUEST = "join_request"
     JOIN_ACCEPTED = "join_accepted"
@@ -53,3 +47,15 @@ class NotificationType(str, Enum):
     ACTIVITY_CANCELLED = "activity_cancelled"
     ACTIVITY_UPDATED = "activity_updated"
     NEW_MESSAGE = "new_message"
+
+class MembershipStatus(str, Enum):
+    PENDING = "pending"
+    ACCEPTED = "accepted"
+    REJECTED = "rejected"
+    LEFT = "left"
+    REMOVED = "removed"
+
+class JoinRequestStatus(str, Enum):
+    PENDING = "pending"
+    ACCEPTED = "accepted"
+    REJECTED = "rejected"

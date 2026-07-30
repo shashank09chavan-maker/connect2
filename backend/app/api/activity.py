@@ -4,6 +4,8 @@ import uuid
 
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
+from app.auth.dependencies import get_current_user
+from app.models.user import User
 
 from app.db.database import get_db
 from app.schemas.activity import (
@@ -23,10 +25,14 @@ router = APIRouter(prefix="/activities", tags=["Activities"])
 )
 def create_activity(
     activity: ActivityCreate,
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     service = ActivityService(db)
-    return service.create_activity(activity)
+    return service.create_activity(
+        activity=activity,
+        current_user=current_user,
+    )
 
 
 @router.get(

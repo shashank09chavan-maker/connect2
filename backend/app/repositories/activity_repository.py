@@ -4,6 +4,7 @@ import uuid
 
 from sqlalchemy.orm import Session
 
+from app.models.user import User
 from app.models.activity import Activity
 from app.schemas.activity import ActivityCreate, ActivityUpdate
 
@@ -12,14 +13,23 @@ class ActivityRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def create(self, activity: ActivityCreate) -> Activity:
-        db_activity = Activity(**activity.model_dump())
+    def create(
+    self,
+    activity: ActivityCreate,
+    current_user: User,
+) -> Activity:
 
-        self.db.add(db_activity)
-        self.db.commit()
-        self.db.refresh(db_activity)
+     activity_data = activity.model_dump()
 
-        return db_activity
+     activity_data["creator_id"] = current_user.id
+
+     db_activity = Activity(**activity_data)
+
+     self.db.add(db_activity)
+     self.db.commit()
+     self.db.refresh(db_activity)
+
+     return db_activity
 
     def get_by_id(self, activity_id: uuid.UUID) -> Activity | None:
         return (
