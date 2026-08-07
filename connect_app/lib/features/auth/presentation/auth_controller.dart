@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/repository/auth_repository.dart';
+import '../data/repositories/auth_repository.dart';
 import '../services/google_auth_service.dart';
 
 final authControllerProvider =

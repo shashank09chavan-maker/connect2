@@ -2,7 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import '../theme/colors.dart';
+import '../design/radius.dart';
+import '../design/shadows.dart';
+import '../design/spacing.dart';
 
 class GlassCard extends StatelessWidget {
   final Widget child;
@@ -15,12 +17,12 @@ class GlassCard extends StatelessWidget {
     required this.child,
     this.padding,
     this.onTap,
-    this.borderRadius = 24,
+    this.borderRadius = ConnectRadius.xl,
   });
 
   @override
   Widget build(BuildContext context) {
-    Widget content = ClipRRect(
+    final Widget content = ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: BackdropFilter(
         filter: ImageFilter.blur(
@@ -28,21 +30,24 @@ class GlassCard extends StatelessWidget {
           sigmaY: 18,
         ),
         child: Container(
-          padding: padding ?? const EdgeInsets.all(20),
+          padding: padding ??
+              const EdgeInsets.all(
+                ConnectSpacing.lg,
+              ),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.06),
-            borderRadius: BorderRadius.circular(borderRadius),
+            color: Colors.white.withValues(alpha: 0.05),
+
+            borderRadius:
+                BorderRadius.circular(
+              borderRadius,
+            ),
+
             border: Border.all(
-              color: Colors.white.withOpacity(0.08),
+              color: Colors.white12,
               width: 1,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: ConnectColors.primary.withOpacity(0.08),
-                blurRadius: 30,
-                spreadRadius: 2,
-              ),
-            ],
+
+            boxShadow: ConnectShadows.soft,
           ),
           child: child,
         ),
@@ -50,10 +55,14 @@ class GlassCard extends StatelessWidget {
     );
 
     if (onTap != null) {
-      return InkWell(
-        borderRadius: BorderRadius.circular(borderRadius),
-        onTap: onTap,
-        child: content,
+      return Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius:
+              BorderRadius.circular(borderRadius),
+          onTap: onTap,
+          child: content,
+        ),
       );
     }
 

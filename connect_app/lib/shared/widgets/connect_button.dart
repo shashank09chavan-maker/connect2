@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/colors.dart';
-
+import '../design/colors.dart';
 class ConnectButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;

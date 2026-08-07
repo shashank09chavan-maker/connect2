@@ -4,8 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../core/app_provider.dart';
 import '../core/app_state.dart';
 import '../features/auth/presentation/login_screen.dart';
-import '../features/home/presentation/home_screen.dart';
-import '../features/splash/presentation/splash_screen.dart';
+import '../features/home/presentation/screens/home_screen.dart';import '../features/splash/presentation/splash_screen.dart';
 
 GoRouter createRouter(Ref ref) {
   return GoRouter(
@@ -37,15 +36,15 @@ GoRouter createRouter(Ref ref) {
     routes: [
       GoRoute(
         path: "/splash",
-        builder: (_, __) => const SplashScreen(),
+        builder: (_, _) => const SplashScreen(),
       ),
       GoRoute(
         path: "/login",
-        builder: (_, __) => const LoginScreen(),
+        builder: (_, _) => const LoginScreen(),
       ),
       GoRoute(
         path: "/",
-        builder: (_, __) => const HomeScreen(),
+        builder: (_, _) => const HomeScreen(),
       ),
     ],
   );

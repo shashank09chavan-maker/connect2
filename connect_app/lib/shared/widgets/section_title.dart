@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/typography.dart';
-
+import '../design/typography.dart';
 class SectionTitle extends StatelessWidget {
   final String title;
   final String? action;
